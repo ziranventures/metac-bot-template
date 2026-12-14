@@ -405,6 +405,13 @@ class FallTemplateBot2026(ForecastBot):
     ) -> ReasonedPrediction[NumericDistribution]:
         reasoning = await self.get_llm("default", "llm").invoke(prompt)
         logger.info(f"Reasoning for URL {question.page_url}: {reasoning}")
+        return await self._parse_numeric_reasoning(question, reasoning)
+
+    async def _parse_numeric_reasoning(
+        self,
+        question: NumericQuestion,
+        reasoning: str,
+    ) -> ReasonedPrediction[NumericDistribution]:
         parsing_instructions = clean_indents(
             f"""
             The text given to you is trying to give a forecast distribution for a numeric question.

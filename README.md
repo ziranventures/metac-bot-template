@@ -1,3 +1,13 @@
+# Zìrán forecasting bot
+
+This fork runs `ziran_bot.py`, which extends the Metaculus template with a **draft → critique → revise** loop:
+a separate critic model checks each draft against the exact resolution criteria, time remaining, base rates and
+calibration, and the forecaster then writes a revised final answer. Models are pinned via environment variables
+(`ZIRAN_FORECASTER_MODEL`, `ZIRAN_CRITIC_MODEL`, `ZIRAN_PARSER_MODEL`, `ZIRAN_SUMMARIZER_MODEL`, `ZIRAN_RESEARCHER`),
+and binary forecasts are clipped to [2%, 98%]. No human is in the loop. Open source under the template's terms.
+
+---
+
 # Simple Metaculus forecasting bot
 This repository contains a simple bot meant to get you started with creating your own bot for the AI Forecasting Tournament. Go to https://www.metaculus.com/futureeval/participate/ for more info and tournament rules (and then go to the  "Getting Started" section of our [resources](https://www.metaculus.com/notebooks/38928/ai-benchmark-resources/#want-to-join-the-ai-forecasting-benchmark) page).
 
