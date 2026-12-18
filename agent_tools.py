@@ -32,7 +32,9 @@ API = "https://www.metaculus.com/api"
 def _headers() -> dict:
     token = os.environ.get("METACULUS_TOKEN")
     if not token:
-        sys.exit("METACULUS_TOKEN is not set")
+        # In Claude Code cloud sessions the token can be stored as a network
+        # secret, which the proxy adds to requests to www.metaculus.com.
+        return {}
     return {"Authorization": f"Token {token}"}
 
 
